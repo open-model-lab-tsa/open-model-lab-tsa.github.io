@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My progress | Open Model Lab</title>
+    <meta name="description" content="See your XP, rank and certificate." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a6847'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffd447'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site"></header>
+    <main id="main">
+      <section class="graph">
+        <div class="wrap">
+          <div id="badge"></div>
+          <h1 id="rank"></h1>
+          <p><span class="read" id="xp"></span></p>
+          <div class="bar" style="max-width: 640px"><i id="xb"></i></div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap two">
+          <div>
+            <h2>Activities</h2>
+            <table id="list"></table>
+          </div>
+          <div>
+            <h2>Move to another device</h2>
+            <p>Your code is <span class="read" id="code"></span>. Type it on the other device.</p>
+            <label for="in">Enter a code</label
+            ><input type="text" id="in" inputmode="numeric" maxlength="6" />
+            <div class="row"><button id="use">Use code</button></div>
+            <p id="cm" aria-live="polite"></p>
+            <h2 style="margin-top: 36px">Certificate</h2>
+            <label for="who">Name on the certificate</label><input type="text" id="who" maxlength="40" />
+            <div class="row"><button id="cert">Download certificate</button></div>
+            <p class="small" id="cnote"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap small">
+        Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.
+        <a href="references.html">Sources, work log and AI use</a>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

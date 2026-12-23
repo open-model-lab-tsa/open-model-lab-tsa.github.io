@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bias audit | Open Model Lab</title>
+    <meta name="description" content="Train an image model, find who it fails and fix it." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a6847'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffd447'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site"></header>
+    <main id="main">
+      <section>
+        <div class="wrap">
+          <h1>Bias audit</h1>
+          <p>
+            You are testing an AI that sorts photos of cups and bottles. The company says it is almost
+            perfect. Check if that is true for every photo.
+          </p>
+        </div>
+      </section>
+      <section class="graph">
+        <div class="wrap two">
+          <div>
+            <h2>Train it</h2>
+            <p>
+              The company trained on 120 day photos. Choose how many night photos to add, train the model,
+              then compare.
+            </p>
+            <label for="n">Night photos in the training set: <span class="read" id="nv"></span></label
+            ><input type="range" id="n" min="0" max="120" step="5" value="5" />
+            <div class="row"><button id="train">Train and test</button></div>
+            <p style="margin-bottom: 4px">Day photos: <span class="read" id="da">not tested</span></p>
+            <div class="bar"><i id="db" style="width: 0"></i></div>
+            <p style="margin: 14px 0 4px">Night photos: <span class="read" id="na">not tested</span></p>
+            <div class="bar"><i id="nb" style="width: 0"></i></div>
+            <p id="msg" aria-live="polite" style="margin-top: 18px">
+              Pass the audit by getting both groups to 90% or higher.
+            </p>
+          </div>
+          <div class="bench">
+            <h3>Test photos it has never seen</h3>
+            <p class="small">A coral outline means the model got it wrong.</p>
+            <h3>Day</h3>
+            <div class="photos" id="dp"></div>
+            <h3 style="margin-top: 18px">Night</h3>
+            <div class="photos" id="np"></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap two">
+          <div>
+            <h2>Why the average hides it</h2>
+            <p>
+              With only a few night photos, the model looks great on average because most of its tests are day
+              photos. You only see the problem when you test each group on its own. That is what an audit is.
+            </p>
+          </div>
+          <div>
+            <h2>When this hurts people</h2>
+            <p>
+              In January 2020, Detroit police arrested Robert Williams at home in front of his family. A
+              facial recognition system had wrongly matched his face to a store video. Studies have found that
+              some of these systems make more mistakes on darker skin (ACLU; Buolamwini and Gebru, 2018).
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="graph">
+        <div class="wrap">
+          <h2>Honest use at school</h2>
+          <div id="quiz"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap small">
+        Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.
+        <a href="references.html">Sources, work log and AI use</a>
+      </div>
+    </footer>
+    <script src="js/site.js"></script>
+    <script src="js/models.js"></script>
+    <script src="js/audit.js"></script>
+  </body>
+</html>
