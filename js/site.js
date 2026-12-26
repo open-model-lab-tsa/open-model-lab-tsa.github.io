@@ -2,7 +2,7 @@ const TASKS = {
   neuron: ["Train a neuron", 100],
   text: ["Train a language model", 150],
   quiz1: ["Fundamentals quiz", 50],
-  case1: ["Solve a case file", 150],
+  case1: ["Solve the case files", 150],
   audit: ["Fix a biased model", 200],
   quiz3: ["Honest use quiz", 50],
 };
@@ -13,7 +13,7 @@ const RANKS = [
   [500, "Auditor"],
   [700, "Lead AI Engineer"],
 ];
-const BADGES = false; // set to true once the five PNGs are in /badges
+const badge = (rank) => `badges/${rank.toLowerCase().replaceAll(" ", "-")}.png`;
 const Progress = {
   load() {
     try {

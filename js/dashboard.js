@@ -14,9 +14,10 @@
       x = Progress.xp(),
       next = RANKS.find((r) => r[0] > x);
     $("rank").textContent = Progress.rank();
-    if (BADGES)
-      $("badge").innerHTML =
-        `<img src="badges/${Progress.rank().toLowerCase().replaceAll(" ", "-")}.png" width="160" height="160" alt="${Progress.rank()} badge">`;
+    $("badges").innerHTML = RANKS.map(([need, name]) => {
+      const earned = x >= need;
+      return `<li class="${earned ? "" : "locked"}"><img src="${badge(name)}" width="150" height="150" alt="${name} badge, ${earned ? "earned" : "not earned yet"}"><span>${earned ? "Earned" : `${need} XP`}</span></li>`;
+    }).join("");
     $("xp").textContent =
       `${x} of ${total} XP` +
       (next ? `. ${next[0] - x} more to become ${next[1]}.` : ". You finished everything.");
@@ -71,7 +72,7 @@
     g.fillStyle = "#16211d";
     g.font = "34px Atkinson";
     [
-      "trained a neuron and a language model, investigated a real AI failure,",
+      "trained a neuron and a language model, investigated real AI failures,",
       "and found and fixed bias in an image model.",
     ].forEach((t, i) => g.fillText(t, 110, 470 + i * 50));
     g.fillText("Open Model Lab, " + new Date().toLocaleDateString("en-US", { dateStyle: "long" }), 110, 860);
