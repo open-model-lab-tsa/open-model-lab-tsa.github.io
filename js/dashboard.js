@@ -1,47 +1,38 @@
 {
   const $ = (id) => document.getElementById(id),
-    total = Object.values(TASKS).reduce((s, t) => s + t[1], 0),
-    where = {
-      neuron: "fundamentals.html",
-      text: "fundamentals.html",
-      quiz1: "fundamentals.html",
-      case1: "casefiles.html",
-      audit: "audit.html",
-      quiz3: "audit.html",
-    };
+    total = Object.values(TASKS).reduce((s, t) => s + t[1], 0);
   function draw() {
     const p = Progress.load(),
       x = Progress.xp(),
       next = RANKS.find((r) => r[0] > x);
-    $("rank").textContent = Progress.rank();
+    $("rank").textContent = "Your rank: " + Progress.rank();
     $("badges").innerHTML = RANKS.map(([need, name]) => {
       const earned = x >= need;
-      return `<li class="${earned ? "" : "locked"}"><img src="${badge(name)}" width="150" height="150" alt="${name} badge, ${earned ? "earned" : "not earned yet"}"><span>${earned ? "Earned" : `${need} XP`}</span></li>`;
+      return `<li class="${earned ? "" : "locked"}"><img src="${badge(name)}" width="150" height="150" alt="${name} badge"><span>${name}</span><br><span class="small">${earned ? "Earned" : `${need.toLocaleString("en-US")} XP`}</span></li>`;
     }).join("");
     $("xp").textContent =
-      `${x} of ${total} XP` +
+      `${x.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} XP` +
       (next ? `. ${next[0] - x} more to become ${next[1]}.` : ". You finished everything.");
     $("xb").style.width = (x / total) * 100 + "%";
     $("code").textContent = Progress.code();
     $("list").innerHTML =
-      "<tr><th>Activity</th><th>XP</th><th>Status</th></tr>" +
+      "<tr><th scope='col'>Activity</th><th scope='col'>XP</th><th scope='col'>Status</th></tr>" +
       Object.entries(TASKS)
         .map(
-          ([k, [n, v]]) =>
-            `<tr><td><a href="${where[k]}">${n}</a></td><td>${v}</td><td>${p[k] ? "Done" : "Not yet"}</td></tr>`,
+          ([k, [n, v, page]]) =>
+            `<tr><td><a href="${page}#${k}">${n}</a></td><td>${v}</td><td>${p[k] ? "Done" : "Not yet"}</td></tr>`,
         )
         .join("");
     $("cert").disabled = x < total;
-    $("cnote").textContent = x < total ? "Finish all six activities to unlock it." : "";
+    $("cnote").textContent = x < total ? "Finish all 11 activities to unlock it." : "";
     header();
   }
   $("use").onclick = () => {
     const ok = Progress.use($("in").value.trim());
-    $("cm").textContent = ok
-      ? "Progress loaded."
-      : "That code does not work. It should be six digits, each 0 or 1.";
+    $("cm").textContent = ok ? "Progress loaded." : "That code does not work. Check each letter and number.";
     if (ok) draw();
   };
+  $("in").onkeydown = (e) => e.key === "Enter" && $("use").click();
   $("cert").onclick = () => {
     const c = document.createElement("canvas");
     c.width = 1400;
@@ -65,21 +56,26 @@
     g.strokeRect(30, 30, 1340, 930);
     g.fillStyle = "#16211d";
     g.font = "800 92px Bricolage";
-    g.fillText("Lead AI Engineer", 110, 230);
+    g.fillText("Course complete", 110, 230);
     g.font = "800 60px Bricolage";
     g.fillStyle = "#0a6847";
-    g.fillText($("who").value.trim() || "Open Model Lab student", 110, 380);
+    g.fillText($("who").value.trim() || "Open Model Lab student", 110, 380, 1180);
     g.fillStyle = "#16211d";
-    g.font = "34px Atkinson";
+    g.font = "32px Atkinson";
     [
-      "trained a neuron and a language model, investigated real AI failures,",
-      "and found and fixed bias in an image model.",
+      "trained a neuron and a language model, checked an AI answer against its source,",
+      "investigated real AI failures, and fixed bias in an image model.",
+      "Rank earned: Lead AI Engineer",
     ].forEach((t, i) => g.fillText(t, 110, 470 + i * 50));
     g.fillText("Open Model Lab, " + new Date().toLocaleDateString("en-US", { dateStyle: "long" }), 110, 860);
+    // The last badge on the page is the top rank.
+    const art = document.querySelector("#badges li:last-child img");
+    if (art.complete && art.naturalWidth) g.drawImage(art, 1060, 650, 240, 240);
     const a = document.createElement("a");
     a.download = "open-model-lab-certificate.png";
     a.href = c.toDataURL("image/png");
     a.click();
   };
   draw();
+  addEventListener("pageshow", (e) => e.persisted && draw());
 }
