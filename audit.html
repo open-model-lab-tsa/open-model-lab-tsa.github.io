@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bias audit | Open Model Lab</title>
-    <meta name="description" content="Train an image model, find who it fails and fix it." />
+    <title>Ethical AI use | Open Model Lab</title>
+    <meta
+      name="description"
+      content="Find who an AI model fails and fix it, decide what to keep private, and give credit for AI help."
+    />
     <link rel="stylesheet" href="css/style.css" />
     <link
       rel="icon"
@@ -13,27 +16,45 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site"></header>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="index.html">Open Model Lab</a>
+        <nav aria-label="Main">
+          <a href="fundamentals.html">1 Fundamentals</a>
+          <a href="casefiles.html">2 AI tools</a>
+          <a href="audit.html" aria-current="page">3 Ethical AI</a>
+          <a href="dashboard.html">My progress</a>
+          <a href="references.html">References</a>
+        </nav>
+        <span class="xp">0 XP</span>
+      </div>
+    </header>
     <main id="main">
+      <noscript
+        ><p class="wrap"><b>Turn on JavaScript to use the activities.</b></p></noscript
+      >
       <section>
         <div class="wrap">
-          <h1>Bias audit</h1>
+          <h1>Ethical AI use</h1>
           <p>
-            You are testing an AI that sorts photos of cups and bottles. The company says it is almost
-            perfect. Check if that is true for every photo.
+            An AI can work well for most people and still be unfair to some. Find the problem and fix it, then
+            practice protecting privacy and giving credit.
           </p>
+          <ul class="jump"></ul>
         </div>
       </section>
-      <section class="graph">
+      <section class="graph" id="audit">
         <div class="wrap two">
           <div>
-            <h2>Train it</h2>
+            <h2>Fix a biased model</h2>
+            <p class="status" data-task="audit"></p>
             <p>
-              The company trained on 120 day photos. Choose how many night photos to add, train the model,
-              then compare.
+              You are testing an AI that sorts photos of cups and bottles. The company says it is almost
+              perfect, but it trained only on day photos, 120 of them. Choose how many night photos to add,
+              train the model, then compare.
             </p>
             <label for="n">Night photos in the training set: <span class="read" id="nv"></span></label
-            ><input type="range" id="n" min="0" max="120" step="5" value="5" />
+            ><input type="range" id="n" min="0" max="120" step="5" value="5" autocomplete="off" />
             <div class="row"><button id="train">Train and test</button></div>
             <p style="margin-bottom: 4px">Day photos: <span class="read" id="da">not tested</span></p>
             <div class="bar"><i id="db" style="width: 0"></i></div>
@@ -45,11 +66,26 @@
           </div>
           <div class="bench">
             <h3>Test photos it has never seen</h3>
-            <p class="small">A coral outline means the model got it wrong.</p>
+            <p class="small">
+              An outline means the model got it wrong. The code in this site draws these photos.
+            </p>
             <h3>Day</h3>
             <div class="photos" id="dp"></div>
             <h3 style="margin-top: 18px">Night</h3>
             <div class="photos" id="np"></div>
+            <div id="log" hidden>
+              <h3 style="margin-top: 26px">Your tests so far</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Night photos added</th>
+                    <th scope="col">Day</th>
+                    <th scope="col">Night</th>
+                  </tr>
+                </thead>
+                <tbody id="runs"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -58,27 +94,103 @@
           <div>
             <h2>Why the average hides it</h2>
             <p>
-              With only a few night photos, the model looks great on average because most of its tests are day
-              photos. You only see the problem when you test each group on its own. That is what an audit is.
+              Say the company tests its model on 95 day photos and 5 night photos. A model that gets every
+              night photo wrong can still score 95%. You only see the problem when you test each group on its
+              own. That is called a bias audit.
+            </p>
+            <h3>Highest error rates in a real audit</h3>
+            <dl class="chart">
+              <div>
+                <dt>Darker-skinned women</dt>
+                <dd>
+                  <span class="bar"><i style="width: 86.75%; background: var(--coral)"></i></span><b>34.7%</b>
+                </dd>
+              </div>
+              <div>
+                <dt>Lighter-skinned men</dt>
+                <dd>
+                  <span class="bar"><i style="width: 2%"></i></span><b>0.8%</b>
+                </dd>
+              </div>
+            </dl>
+            <p class="small">
+              Three AI systems that guess gender from a photo. Bars go to 40% (<a href="references.html"
+                >Buolamwini &amp; Gebru, 2018</a
+              >).
             </p>
           </div>
           <div>
             <h2>When this hurts people</h2>
             <p>
-              In January 2020, Detroit police arrested Robert Williams at home in front of his family. A
-              facial recognition system had wrongly matched his face to a store video. Studies have found that
-              some of these systems make more mistakes on darker skin (ACLU; Buolamwini and Gebru, 2018).
+              In January 2020, Detroit police arrested Robert Williams outside his home in front of his
+              family. A facial recognition system had wrongly matched his face to a store video (American
+              Civil Liberties Union, n.d.).
             </p>
+            <p>
+              A U.S. government study found that many face matching programs made more false matches for Asian
+              and Black faces than for White faces (National Institute of Standards and Technology, 2019).
+            </p>
+            <p class="small"><a href="references.html">See the full sources</a></p>
           </div>
         </div>
       </section>
-      <section class="graph">
+      <section class="graph" id="keep">
         <div class="wrap">
-          <h2>Honest use at school</h2>
+          <h2>Keep it private</h2>
+          <p class="status" data-task="keep"></p>
+          <p>
+            What you type into a chatbot usually goes to the company that runs it. Would you paste this in?
+          </p>
+          <div id="keeps"></div>
+        </div>
+      </section>
+      <section id="credit">
+        <div class="wrap">
+          <h2>Give credit</h2>
+          <p class="status" data-task="credit"></p>
+          <p>
+            If AI helped with your work, say how. Think of a time you used it, or make up an example, and
+            build a note you could put at the end of an assignment.
+          </p>
+          <div class="two">
+            <div class="parts">
+              <label for="c1">1. Which tool?</label
+              ><input type="text" id="c1" maxlength="80" placeholder="a chatbot (write its name)" />
+              <label for="c2">2. When?</label
+              ><input type="text" id="c2" maxlength="40" placeholder="January 9, 2027" />
+              <label for="c3">3. What did it help you do?</label
+              ><input type="text" id="c3" maxlength="200" placeholder="find weak spots in my outline" />
+              <label for="c4">4. What did you check or change yourself?</label
+              ><input
+                type="text"
+                id="c4"
+                maxlength="200"
+                placeholder="rewrote two sections and checked every date"
+              />
+            </div>
+            <div class="bench">
+              <h3>Your credit note</h3>
+              <div class="out" id="cbuilt"></div>
+              <p class="read" id="ccount" aria-live="polite" style="margin: 14px 0 0"></p>
+              <div class="row" style="margin-bottom: 0">
+                <button id="ccopy" aria-disabled="true">Copy note</button
+                ><span id="ccopied" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="graph" id="quiz3">
+        <div class="wrap">
+          <h2>Honest use quiz</h2>
+          <p class="status" data-task="quiz3"></p>
           <div id="quiz"></div>
+          <p class="left"></p>
+          <div class="row"><a class="btn" href="dashboard.html">See my progress</a></div>
         </div>
       </section>
     </main>
+    <div id="toast" role="status"></div>
     <footer>
       <div class="wrap small">
         Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.
@@ -87,6 +199,7 @@
     </footer>
     <script src="js/site.js"></script>
     <script src="js/models.js"></script>
+    <script src="js/builder.js"></script>
     <script src="js/audit.js"></script>
   </body>
 </html>

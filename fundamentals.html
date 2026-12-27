@@ -13,8 +13,23 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site"></header>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="index.html">Open Model Lab</a>
+        <nav aria-label="Main">
+          <a href="fundamentals.html" aria-current="page">1 Fundamentals</a>
+          <a href="casefiles.html">2 AI tools</a>
+          <a href="audit.html">3 Ethical AI</a>
+          <a href="dashboard.html">My progress</a>
+          <a href="references.html">References</a>
+        </nav>
+        <span class="xp">0 XP</span>
+      </div>
+    </header>
     <main id="main">
+      <noscript
+        ><p class="wrap"><b>Turn on JavaScript to use the activities.</b></p></noscript
+      >
       <section>
         <div class="wrap">
           <h1>AI fundamentals</h1>
@@ -22,29 +37,21 @@
             A neuron in an AI model does a little multiplying and adding. You will do its job by hand first,
             then train a model that has about 100 of them.
           </p>
+          <ul class="jump"></ul>
         </div>
       </section>
-      <section class="graph">
-        <div class="wrap two">
-          <div>
+      <section class="graph" id="neuron">
+        <div class="wrap split">
+          <div class="a">
             <h2>Be the neuron</h2>
+            <p class="status" data-task="neuron"></p>
             <p>
-              Your job is to sort email. Each dot is one message. Coral squares are spam and green circles are
-              real. Move the sliders until the line splits them.
+              Your job is to sort email. Coral squares are spam and green circles are real. The first two
+              sliders are weights, which set how much each clue counts. The third is the bias. Raise both
+              weights to about 8, then lower the bias until the colors split the dots.
             </p>
-            <label for="w1">Weight for links in the message: <span class="read" id="v1"></span></label
-            ><input type="range" id="w1" min="-15" max="15" step=".1" value="0" />
-            <label for="w2">Weight for exclamation marks: <span class="read" id="v2"></span></label
-            ><input type="range" id="w2" min="-15" max="15" step=".1" value="0" />
-            <label for="b">Bias (how suspicious you start): <span class="read" id="v3"></span></label
-            ><input type="range" id="b" min="-15" max="15" step=".1" value="0" />
-            <p aria-live="polite">You sorted <span class="read" id="acc"></span> correctly. Get to 95%.</p>
-            <div class="row">
-              <button id="auto">Let the computer learn it</button
-              ><button class="plain" id="reset">Start over</button>
-            </div>
           </div>
-          <div class="bench">
+          <div class="bench b">
             <canvas
               id="plane"
               width="560"
@@ -53,33 +60,108 @@
               aria-label="Scatter plot of messages with the neuron's dividing line"
             ></canvas>
           </div>
+          <div class="c">
+            <label for="w1">Weight for links in the message: <span class="read" id="v1"></span></label
+            ><input type="range" id="w1" min="-15" max="15" step=".1" value="0" autocomplete="off" />
+            <label for="w2">Weight for exclamation marks: <span class="read" id="v2"></span></label
+            ><input type="range" id="w2" min="-15" max="15" step=".1" value="0" autocomplete="off" />
+            <label for="b">Bias (how suspicious you start): <span class="read" id="v3"></span></label
+            ><input type="range" id="b" min="-15" max="15" step=".1" value="0" autocomplete="off" />
+            <p aria-live="polite" id="said">
+              You sorted <span class="read" id="acc"></span> correctly. <span id="goal"></span>
+            </p>
+            <div class="row">
+              <button class="plain" id="auto">Let the computer learn it</button
+              ><button class="plain" id="reset">Start over</button>
+            </div>
+          </div>
         </div>
-        <div class="wrap" style="margin-top: 26px">
-          <h3>What just happened</h3>
-          <p>
-            When the computer learns, it checks how wrong it is, then nudges each weight in the direction that
-            makes it less wrong. It repeats this hundreds of times. That is called gradient descent, and it is
-            how large AI models are trained too.
-          </p>
+        <div class="wrap two" style="margin-top: 40px">
+          <div>
+            <h3>How the computer learns it</h3>
+            <p>
+              When the computer learns, it checks how wrong it is, then nudges each weight in the direction
+              that makes it less wrong. It repeats this more than 1,000 times. That is called gradient
+              descent. Large AI models are trained with versions of it too.
+            </p>
+            <p>
+              The picture shows what your neuron does with one message. Each clue is multiplied by its weight,
+              the results and the bias are added up, and the total becomes a chance of spam.
+            </p>
+          </div>
+          <div class="bench">
+            <h3>Inside your neuron</h3>
+            <p class="small">One message with a medium number of links (0.6) and exclamation marks (0.5).</p>
+            <svg class="flow" viewBox="0 0 520 236" role="img" aria-labelledby="flowt">
+              <title id="flowt">
+                Each input is multiplied by its weight. The results and the bias are added, then turned into a
+                chance of spam.
+              </title>
+              <path d="M128 38 L262 112 M128 118 H262 M128 198 L262 124 M326 118 H392" />
+              <g class="in">
+                <rect x="4" y="16" width="124" height="44" />
+                <rect x="4" y="96" width="124" height="44" />
+                <rect x="4" y="176" width="124" height="44" />
+              </g>
+              <circle cx="294" cy="118" r="33" />
+              <rect class="end" id="end" x="392" y="86" width="124" height="64" />
+              <text x="66" y="45">Links 0.6</text>
+              <text x="66" y="125">Marks 0.5</text>
+              <text x="66" y="205">Bias</text>
+              <text class="w" x="206" y="54" id="f1"></text>
+              <text class="w" x="194" y="108" id="f2"></text>
+              <text class="w" x="206" y="198" id="f3"></text>
+              <text class="sum" x="294" y="126" id="f4"></text>
+              <text class="sum light" x="454" y="115" id="f5"></text>
+              <text class="light" x="454" y="139">spam</text>
+            </svg>
+          </div>
         </div>
       </section>
-      <section>
+      <section id="text">
         <div class="wrap">
           <h2>Train a language model</h2>
+          <p class="status" data-task="text"></p>
           <p>
-            This model has one job: guess the next letter. Give it any text you like, such as your own essay.
-            More text works better (about 1,000 characters or more).
+            This model has one job: guess the next letter. Spaces and punctuation count as letters here. Give
+            it any text you like, such as your own essay. More text works better (about 1,000 characters or
+            more). Train for at least 400 steps.
           </p>
-          <div class="two">
-            <div>
-              <label for="src">Training text</label><textarea id="src" rows="11"></textarea>
+          <div class="split">
+            <div class="a">
+              <label for="src">Training text</label
+              ><textarea id="src" rows="11" autocomplete="off"></textarea>
               <div class="row">
                 <button id="go">Train</button><button class="plain" id="fresh">Reset model</button>
               </div>
-              <p>
+              <p style="margin-bottom: 0">
                 Steps: <span class="read" id="steps">0</span>. Average error:
                 <span class="read" id="loss">none yet</span>
               </p>
+            </div>
+            <div class="b">
+              <h3>What it writes</h3>
+              <div class="out" id="out" aria-live="polite">Press Train to start.</div>
+              <div class="row"><button id="write" disabled autocomplete="off">Write something</button></div>
+              <label for="temp">Creativity (temperature): <span class="read tv"></span></label
+              ><input
+                type="range"
+                id="temp"
+                class="temp"
+                min=".1"
+                max="2"
+                step=".1"
+                value=".6"
+                autocomplete="off"
+              />
+              <p>
+                Turn creativity up and the model picks unlikely letters more often. The writing gets strange
+                and the model never warns you. It only knows which letters are likely. It has no way to check
+                a fact, which is one reason chatbots make things up.
+              </p>
+            </div>
+            <div class="c">
+              <h3>Its error while it trains</h3>
               <canvas
                 id="lossc"
                 width="560"
@@ -89,27 +171,101 @@
                 style="width: 100%"
               ></canvas>
             </div>
+          </div>
+          <div class="two" style="margin-top: 40px">
             <div>
-              <label for="temp">Creativity (temperature): <span class="read" id="tv"></span></label
-              ><input type="range" id="temp" min=".1" max="2" step=".1" value=".6" />
-              <div class="out" id="out" aria-live="polite">Press Train to start.</div>
-              <div class="row"><button id="write" disabled>Write something</button></div>
+              <h3>See what it expects next</h3>
               <p>
-                Turn creativity up and the model picks less likely letters. The writing gets strange and the
-                model never warns you. It only knows which letters are likely. It has no way to check a fact,
-                which is one reason chatbots make things up.
+                The model turns the last 5 letters into numbers, runs them through 96 neurons, and gives every
+                letter a chance of coming next. Type a few letters to see its top five. Then turn creativity
+                up and watch the chances even out.
               </p>
+              <label for="ctx">Last letters it sees</label
+              ><input
+                type="text"
+                id="ctx"
+                value="the r"
+                maxlength="40"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <label for="temp2" style="margin-top: 16px">Creativity: <span class="read tv"></span></label
+              ><input
+                type="range"
+                id="temp2"
+                class="temp"
+                min=".1"
+                max="2"
+                step=".1"
+                value=".6"
+                autocomplete="off"
+              />
+            </div>
+            <div class="bench">
+              <h3>Most likely next letter</h3>
+              <ol class="next" id="next"></ol>
+              <p class="small" id="nextnote" style="margin: 0">Train the model above to fill this in.</p>
             </div>
           </div>
         </div>
       </section>
       <section class="graph">
         <div class="wrap">
-          <h2>Check yourself</h2>
+          <h2>Words to know</h2>
+          <dl class="words">
+            <div>
+              <dt>Model</dt>
+              <dd>A set of numbers that turns an input into a guess.</dd>
+            </div>
+            <div>
+              <dt>Training data</dt>
+              <dd>The examples a model learns from.</dd>
+            </div>
+            <div>
+              <dt>Training step</dt>
+              <dd>One round of guessing, checking and nudging the weights.</dd>
+            </div>
+            <div>
+              <dt>Weight</dt>
+              <dd>How much one input counts. Training changes the weights.</dd>
+            </div>
+            <div>
+              <dt>Error</dt>
+              <dd>How far off the guesses are. Lower is better.</dd>
+            </div>
+            <div>
+              <dt>Temperature</dt>
+              <dd>A setting that controls how often a model picks an unlikely choice.</dd>
+            </div>
+            <div>
+              <dt>Bias (in a neuron)</dt>
+              <dd>A starting push up or down before any input.</dd>
+            </div>
+            <div>
+              <dt>Bias (in a system)</dt>
+              <dd>When a model treats some groups worse. You will test for it in module 3.</dd>
+            </div>
+            <div>
+              <dt>Hallucination</dt>
+              <dd>
+                When an AI states something false as if it were true. The National Institute of Standards and
+                Technology (NIST) calls it confabulation (<a href="references.html">NIST, 2024</a>).
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section id="quiz1">
+        <div class="wrap">
+          <h2>Fundamentals quiz</h2>
+          <p class="status" data-task="quiz1"></p>
           <div id="quiz"></div>
+          <p class="left"></p>
+          <div class="row"><a class="btn" href="casefiles.html">Next: practical AI tools</a></div>
         </div>
       </section>
     </main>
+    <div id="toast" role="status"></div>
     <footer>
       <div class="wrap small">
         Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.

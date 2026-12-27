@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Case files | Open Model Lab</title>
-    <meta name="description" content="Investigate a real AI failure and learn how to check AI answers." />
+    <title>Practical AI tools | Open Model Lab</title>
+    <meta
+      name="description"
+      content="Pick the right AI tool, write a better prompt, investigate real AI failures and check an AI answer."
+    />
     <link rel="stylesheet" href="css/style.css" />
     <link
       rel="icon"
@@ -13,22 +16,202 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site"></header>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="index.html">Open Model Lab</a>
+        <nav aria-label="Main">
+          <a href="fundamentals.html">1 Fundamentals</a>
+          <a href="casefiles.html" aria-current="page">2 AI tools</a>
+          <a href="audit.html">3 Ethical AI</a>
+          <a href="dashboard.html">My progress</a>
+          <a href="references.html">References</a>
+        </nav>
+        <span class="xp">0 XP</span>
+      </div>
+    </header>
     <main id="main">
+      <noscript
+        ><p class="wrap"><b>Turn on JavaScript to use the activities.</b></p></noscript
+      >
       <section>
         <div class="wrap">
-          <h1>Case files</h1>
-          <p>These cases really happened. Open the evidence, then decide what went wrong.</p>
+          <h1>Practical AI tools</h1>
+          <p>
+            Pick the right tool, give it clear directions, and check what it gives back. You will practice all
+            three here, and see two real cases where AI got it wrong.
+          </p>
+          <ul class="jump"></ul>
         </div>
       </section>
-      <section class="graph"><div class="wrap" id="case"></div></section>
-      <section>
+      <section class="graph" id="pick">
+        <div class="wrap">
+          <h2>Pick the right tool</h2>
+          <p class="status" data-task="pick"></p>
+          <table class="tools" role="table">
+            <tr role="row">
+              <th scope="col" role="columnheader">Tool</th>
+              <th scope="col" role="columnheader">Good for</th>
+              <th scope="col" role="columnheader">What to check</th>
+            </tr>
+            <tr role="row">
+              <td role="cell">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 4h18v12H11l-5 4v-4H3z" />
+                  <path d="M7 8.5h10M7 12h6" /></svg
+                >Chatbot
+              </td>
+              <td role="cell">Explaining an idea another way, quizzing you, finding weak spots in a draft</td>
+              <td role="cell">Facts, quotes and sources. It can make them up.</td>
+            </tr>
+            <tr role="row">
+              <td role="cell">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18" /></svg
+                >Translator
+              </td>
+              <td role="cell">Getting the main idea of a text in another language</td>
+              <td role="cell">
+                Jokes, slang, and anything medical or legal. Ask a person who speaks the language.
+              </td>
+            </tr>
+            <tr role="row">
+              <td role="cell">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg
+                >Speech to text
+              </td>
+              <td role="cell">Captions and notes from a recording</td>
+              <td role="cell">
+                Names, numbers, and whose voice it gets wrong. A study of five systems found nearly twice as
+                many errors for Black speakers as for White speakers (<a href="references.html"
+                  >Koenecke et al., 2020</a
+                >).
+              </td>
+            </tr>
+            <tr role="row">
+              <td role="cell">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 4h18v16H3z" />
+                  <path d="m3 17 6-6 4 4 3-3 5 5" />
+                  <circle cx="16" cy="8.5" r="1.5" /></svg
+                >Image generator
+              </td>
+              <td role="cell">Trying out ideas for a scene or a layout</td>
+              <td role="cell">Who is missing or shown unfairly. Say that the picture is AI-made.</td>
+            </tr>
+          </table>
+          <h3 style="margin-top: 36px">Your turn: which one fits best?</h3>
+          <p>
+            Some chatbots can do more than one of these jobs. Pick the tool that is made for it. One of these
+            is not a job for AI.
+          </p>
+          <div id="picks"></div>
+        </div>
+      </section>
+      <section id="prompt">
+        <div class="wrap">
+          <h2>Write a better prompt</h2>
+          <p class="status" data-task="prompt"></p>
+          <p>A short prompt makes the tool guess what you want. Here is the same topic asked two ways.</p>
+          <div class="compare">
+            <div>
+              <h3>Short prompt</h3>
+              <p class="ask">Write about photosynthesis.</p>
+              <p>
+                <b>What came back:</b> an article of about 400 words on chloroplasts, light reactions, the
+                Calvin cycle and more. It is not much help the night before a test.
+              </p>
+            </div>
+            <div>
+              <h3>Four-part prompt</h3>
+              <p class="ask">
+                Quiz me on photosynthesis. This is for a 10th grader with a test on Friday. Format: 5
+                questions, one at a time. Tell me when you are not sure.
+              </p>
+              <p>
+                <b>What came back:</b> "Question 1 of 5. What are the reactants (what goes in) and the
+                products (what comes out) of photosynthesis?" Then it waited for an answer.
+              </p>
+            </div>
+          </div>
+          <p class="small">
+            Both answers are from Claude Sonnet on December 27, 2026, shortened. A chatbot can answer
+            differently each time.
+          </p>
+          <h3 style="margin-top: 32px">Your turn</h3>
+          <p>
+            Fill in the four parts for something you need help with. You can copy the result into any chatbot
+            your school allows. Once you paste it there, the company that runs the chatbot can see it.
+          </p>
+          <div class="two">
+            <div class="parts">
+              <label for="p1">1. What do you want it to do?</label
+              ><input type="text" id="p1" maxlength="200" placeholder="Quiz me on photosynthesis" />
+              <label for="p2">2. Who is it for?</label
+              ><input type="text" id="p2" maxlength="200" placeholder="a 10th grader with a test on Friday" />
+              <label for="p3">3. What should it look like?</label
+              ><input type="text" id="p3" maxlength="200" placeholder="5 questions, one at a time" />
+              <label for="p4">4. How should it handle facts it is not sure about?</label
+              ><input type="text" id="p4" maxlength="200" placeholder="Tell me when you are not sure" />
+            </div>
+            <div class="bench">
+              <h3>Your prompt</h3>
+              <div class="out" id="built"></div>
+              <p class="read" id="pcount" aria-live="polite" style="margin: 14px 0 0"></p>
+              <p class="bad" id="private" aria-live="polite" style="margin: 8px 0 0"></p>
+              <div class="row" style="margin-bottom: 0">
+                <button id="copy" aria-disabled="true">Copy prompt</button
+                ><span id="copied" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: 24px">
+            <b>Try it both ways.</b> If your school allows a chatbot, give it the short version first, then
+            yours. Write down one thing that got better and one thing you still had to check.
+          </p>
+        </div>
+      </section>
+      <section class="graph" id="case1">
+        <div class="wrap" id="case">
+          <h2>Solve the case files</h2>
+          <p class="status" data-task="case1"></p>
+          <p>These two cases really happened. Open the evidence, then decide what went wrong.</p>
+        </div>
+      </section>
+      <section id="check">
+        <div class="wrap">
+          <h2>Check an AI answer</h2>
+          <p class="status" data-task="check"></p>
+          <p>
+            This practice answer is written like a chatbot's, with mistakes planted in it. Compare each
+            sentence with what the study says.
+          </p>
+          <div class="two sticky">
+            <div id="claims"></div>
+            <div class="bench stick">
+              <h3>What the study says</h3>
+              <ul class="facts">
+                <li>Gender Shades was published in 2018.</li>
+                <li>It tested three AI systems that guess gender from a photo of a face.</li>
+                <li>The highest error rate was 34.7%, for darker-skinned women.</li>
+                <li>For lighter-skinned men, the error rate was never above 0.8%.</li>
+              </ul>
+              <p class="small" style="margin: 0">
+                Source: <a href="references.html">Buolamwini &amp; Gebru (2018)</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="graph">
         <div class="wrap">
           <h2>Four habits for using AI well</h2>
           <table>
             <tr>
-              <th>Habit</th>
-              <th>Try this</th>
+              <th scope="col">Habit</th>
+              <th scope="col">Try this</th>
             </tr>
             <tr>
               <td>Ask for something specific</td>
@@ -47,9 +230,12 @@
               <td>Name the tool, the date and what it did, and follow your teacher's rules.</td>
             </tr>
           </table>
+          <p class="left"></p>
+          <div class="row"><a class="btn" href="audit.html">Next: ethical AI use</a></div>
         </div>
       </section>
     </main>
+    <div id="toast" role="status"></div>
     <footer>
       <div class="wrap small">
         Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.
@@ -59,5 +245,7 @@
     <script src="js/site.js"></script>
     <script src="js/cases.js"></script>
     <script src="js/casefiles.js"></script>
+    <script src="js/builder.js"></script>
+    <script src="js/tools.js"></script>
   </body>
 </html>

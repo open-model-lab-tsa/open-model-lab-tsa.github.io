@@ -13,11 +13,26 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site"></header>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="index.html">Open Model Lab</a>
+        <nav aria-label="Main">
+          <a href="fundamentals.html">1 Fundamentals</a>
+          <a href="casefiles.html">2 AI tools</a>
+          <a href="audit.html">3 Ethical AI</a>
+          <a href="dashboard.html" aria-current="page">My progress</a>
+          <a href="references.html">References</a>
+        </nav>
+        <span class="xp">0 XP</span>
+      </div>
+    </header>
     <main id="main">
+      <noscript
+        ><p class="wrap"><b>Turn on JavaScript to use the activities.</b></p></noscript
+      >
       <section class="graph">
         <div class="wrap">
-          <h1 id="rank"></h1>
+          <h1 id="rank">Your rank</h1>
           <p><span class="read" id="xp"></span></p>
           <div class="bar" style="max-width: 640px"><i id="xb"></i></div>
           <ul class="badges" id="badges"></ul>
@@ -33,7 +48,14 @@
             <h2>Move to another device</h2>
             <p>Your code is <span class="read" id="code"></span>. Type it on the other device.</p>
             <label for="in">Enter a code</label
-            ><input type="text" id="in" inputmode="numeric" maxlength="6" />
+            ><input
+              type="text"
+              id="in"
+              maxlength="4"
+              autocapitalize="characters"
+              autocomplete="off"
+              spellcheck="false"
+            />
             <div class="row"><button id="use">Use code</button></div>
             <p id="cm" aria-live="polite"></p>
             <h2 style="margin-top: 36px">Certificate</h2>
@@ -44,6 +66,7 @@
         </div>
       </section>
     </main>
+    <div id="toast" role="status"></div>
     <footer>
       <div class="wrap small">
         Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.

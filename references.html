@@ -13,7 +13,19 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site"></header>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="index.html">Open Model Lab</a>
+        <nav aria-label="Main">
+          <a href="fundamentals.html">1 Fundamentals</a>
+          <a href="casefiles.html">2 AI tools</a>
+          <a href="audit.html">3 Ethical AI</a>
+          <a href="dashboard.html">My progress</a>
+          <a href="references.html" aria-current="page">References</a>
+        </nav>
+        <span class="xp">0 XP</span>
+      </div>
+    </header>
     <main id="main">
       <section>
         <div class="wrap">
@@ -22,40 +34,81 @@
         </div>
       </section>
       <section class="graph">
-        <div class="wrap">
+        <div class="wrap refs">
           <h2>Sources</h2>
           <ul>
             <li>
-              American Civil Liberties Union.
-              <i>Williams v. City of Detroit.</i>
-              https://www.aclu.org/cases/williams-v-city-of-detroit-face-recognition-false-arrest
+              American Civil Liberties Union. (n.d.). <i>Williams v. City of Detroit</i>.
+              <a href="https://www.aclu.org/cases/williams-v-city-of-detroit-face-recognition-false-arrest"
+                >https://www.aclu.org/cases/williams-v-city-of-detroit-face-recognition-false-arrest</a
+              >
             </li>
             <li>
               Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in
               commercial gender classification. <i>Proceedings of Machine Learning Research, 81</i>,
               77&ndash;91.
-            </li>
-            <li>
-              Amazon ditched AI recruitment software because it was biased against women. (2018, October 10).
-              <i>MIT Technology Review.</i> https://www.technologyreview.com/2018/10/10/139858/
+              <a href="https://proceedings.mlr.press/v81/buolamwini18a.html"
+                >https://proceedings.mlr.press/v81/buolamwini18a.html</a
+              >
             </li>
             <li>
               Dastin, J. (2018, October 10).
-              <i>Amazon scraps a secret AI recruiting tool that showed bias against women.</i>
-              Reuters, published by CNBC.
-              https://www.cnbc.com/2018/10/10/amazon-scraps-a-secret-ai-recruiting-tool-that-showed-bias-against-women.html
+              <i>Amazon scraps a secret AI recruiting tool that showed bias against women</i>. CNBC.
+              <a
+                href="https://www.cnbc.com/2018/10/10/amazon-scraps-a-secret-ai-recruiting-tool-that-showed-bias-against-women.html"
+                >https://www.cnbc.com/2018/10/10/amazon-scraps-a-secret-ai-recruiting-tool-that-showed-bias-against-women.html</a
+              >
             </li>
-            <li><i>Mata v. Avianca, Inc.</i>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023).</li>
+            <li>
+              Koenecke, A., Nam, A., Lake, E., Nudell, J., Quartey, M., Mengesha, Z., Toups, C., Rickford, J.
+              R., Jurafsky, D., &amp; Goel, S. (2020). Racial disparities in automated speech recognition.
+              <i>Proceedings of the National Academy of Sciences, 117</i>(14), 7684&ndash;7689.
+              <a href="https://doi.org/10.1073/pnas.1915768117">https://doi.org/10.1073/pnas.1915768117</a>
+            </li>
+            <li>
+              Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023).
+              <a href="https://www.law.berkeley.edu/wp-content/uploads/2025/12/Mata-v-Avianca-Inc.pdf"
+                >https://www.law.berkeley.edu/wp-content/uploads/2025/12/Mata-v-Avianca-Inc.pdf</a
+              >
+            </li>
+            <li>
+              National Institute of Standards and Technology. (2019, December 19).
+              <i>NIST study evaluates effects of race, age, sex on face recognition software</i>.
+              <a
+                href="https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software"
+                >https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software</a
+              >
+            </li>
+            <li>
+              National Institute of Standards and Technology. (2024).
+              <i
+                >Artificial intelligence risk management framework: Generative artificial intelligence
+                profile</i
+              >
+              (NIST AI 600-1).
+              <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a>
+            </li>
+            <li>
+              Winick, E. (2018, October 10). Amazon ditched AI recruitment software because it was biased
+              against women. <i>MIT Technology Review</i>.
+              <a
+                href="https://www.technologyreview.com/2018/10/10/139858/amazon-ditched-ai-recruitment-software-because-it-was-biased-against-women/"
+                >https://www.technologyreview.com/2018/10/10/139858/amazon-ditched-ai-recruitment-software-because-it-was-biased-against-women/</a
+              >
+            </li>
           </ul>
           <h2>Fonts and images</h2>
           <p>
-            Bricolage Grotesque and Atkinson Hyperlegible (SIL Open Font License). The rank badges were made
-            in Canva. All other pictures and charts are drawn by our own code.
+            Bricolage Grotesque and Atkinson Hyperlegible are free fonts under the SIL Open Font License (<a
+              href="fonts/LICENSE-bricolage-grotesque.txt"
+              >Bricolage license</a
+            >, <a href="fonts/LICENSE-atkinson-hyperlegible.txt">Atkinson license</a>). The rank badges were
+            made in Canva. All other pictures and charts are drawn by the code in this site.
           </p>
           <h2>Frameworks</h2>
           <p>
-            None. The site is plain HTML, CSS and JavaScript, and the AI models are written from scratch in
-            js/models.js.
+            None. The site is plain HTML, CSS and JavaScript, and the AI models run without any AI library.
+            Their code is in <a href="js/models.js">js/models.js</a>.
           </p>
           <h2>Required forms</h2>
           <p id="forms">
@@ -69,6 +122,7 @@
         </div>
       </section>
     </main>
+    <div id="toast" role="status"></div>
     <footer>
       <div class="wrap small">
         Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.

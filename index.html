@@ -16,8 +16,23 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site"></header>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="index.html">Open Model Lab</a>
+        <nav aria-label="Main">
+          <a href="fundamentals.html">1 Fundamentals</a>
+          <a href="casefiles.html">2 AI tools</a>
+          <a href="audit.html">3 Ethical AI</a>
+          <a href="dashboard.html">My progress</a>
+          <a href="references.html">References</a>
+        </nav>
+        <span class="xp">0 XP</span>
+      </div>
+    </header>
     <main id="main">
+      <noscript
+        ><p class="wrap"><b>Turn on JavaScript to use the activities.</b></p></noscript
+      >
       <section class="graph">
         <div class="wrap two">
           <div>
@@ -26,11 +41,11 @@
               Paste in something you wrote and watch a language model learn to copy it. Then find out what
               happens when a model is wrong about people.
             </p>
-            <p>It all runs on your device, with no account.</p>
-            <div class="row"><a class="btn" href="fundamentals.html">Start training</a></div>
+            <p>An AI learning portal for grades 9 to 12. It all runs on your device, with no account.</p>
+            <div class="row"><a class="btn" id="start" href="fundamentals.html">Start training</a></div>
           </div>
           <div class="bench">
-            <h3 id="demoh">This model is learning to write right now</h3>
+            <h2 class="h3" id="demoh">This model is learning to write</h2>
             <div class="out" id="demo" aria-live="off"></div>
             <p class="small" style="margin: 12px 0 0">
               <span id="demos">0</span> training steps. It learns one letter at a time from a short story.
@@ -44,26 +59,65 @@
           <h2>Modules</h2>
           <ol class="path">
             <li>
-              <span class="n">1</span>
+              <span class="n">1</span
+              ><svg class="pic" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M52 4 L82 76" />
+                <g fill="#0a6847">
+                  <circle cx="20" cy="50" r="6" />
+                  <circle cx="38" cy="62" r="6" />
+                  <circle cx="34" cy="36" r="6" />
+                  <circle cx="52" cy="50" r="6" />
+                </g>
+                <g fill="#c8401f">
+                  <rect x="78" y="14" width="11" height="11" />
+                  <rect x="98" y="30" width="11" height="11" />
+                  <rect x="84" y="40" width="11" height="11" />
+                  <rect x="100" y="56" width="11" height="11" />
+                </g>
+              </svg>
               <div>
                 <h3>AI fundamentals</h3>
                 <p>Be the neuron, then train a language model and watch it go from gibberish to words.</p>
+                <p class="small modstat" data-page="fundamentals.html"></p>
               </div>
               <a class="btn" href="fundamentals.html">Open module 1</a>
             </li>
             <li>
-              <span class="n">2</span>
+              <span class="n">2</span
+              ><svg class="pic" viewBox="0 0 120 80" aria-hidden="true">
+                <g fill="#ffd447">
+                  <rect x="8" y="8" width="66" height="13" />
+                  <rect x="8" y="26" width="92" height="13" />
+                  <rect x="8" y="44" width="50" height="13" />
+                  <rect x="8" y="62" width="78" height="13" />
+                </g>
+                <g fill="none"><path d="M12 14.500 H70 M12 32.500 H96 M12 50.500 H54 M12 68.500 H82" /></g>
+              </svg>
               <div>
-                <h3>Practical AI tools: case files</h3>
-                <p>Lawyers handed a judge court cases that did not exist. Find out what went wrong.</p>
+                <h3>Practical AI tools</h3>
+                <p>
+                  Pick a tool, write a better prompt and catch mistakes. Find out how lawyers ended up handing
+                  a judge court cases that did not exist.
+                </p>
+                <p class="small modstat" data-page="casefiles.html"></p>
               </div>
               <a class="btn" href="casefiles.html">Open module 2</a>
             </li>
             <li>
-              <span class="n">3</span>
+              <span class="n">3</span
+              ><svg class="pic" viewBox="0 0 120 80" aria-hidden="true">
+                <rect x="4" y="10" width="52" height="60" fill="#d5efe2" />
+                <rect x="64" y="10" width="52" height="60" fill="#16211d" />
+                <path d="M18 28 h20 v28 h-20 z M38 34 h8 v14 h-8" fill="#16211d" />
+                <path class="lite" d="M78 28 h20 v28 h-20 z M98 34 h8 v14 h-8" fill="#fff" />
+              </svg>
               <div>
-                <h3>Ethical AI use: bias audit</h3>
-                <p>A model scores 100% on one group and fails another. You fix it with better data.</p>
+                <h3>Ethical AI use</h3>
+                <p>
+                  A model scores 100% on one group and fails another. Fix it with better data, then practice
+                  privacy and giving credit.
+                </p>
+                <p class="small modstat" data-page="audit.html"></p>
               </div>
               <a class="btn" href="audit.html">Open module 3</a>
             </li>
@@ -75,8 +129,8 @@
           <div>
             <h2>Earn your rank</h2>
             <p>
-              Each activity gives XP. Everyone starts as an Intern. At 700 XP you are Lead AI Engineer and can
-              download a certificate.
+              Each activity gives XP. Everyone starts as an Intern. Finish all 11 activities to reach 1,000
+              XP. Then you are Lead AI Engineer and can download a certificate.
             </p>
             <a class="btn" href="dashboard.html">See my progress</a>
           </div>
@@ -84,11 +138,18 @@
             <h2>For teachers</h2>
             <p>
               Students only need a browser. We never see what they type, because it stays on their device.
+              Each module works on its own. Three questions to end with:
             </p>
+            <ul>
+              <li>What did your model get wrong, and how did you find out?</li>
+              <li>Who could be hurt if nobody checked it?</li>
+              <li>When would you not use AI at all?</li>
+            </ul>
           </div>
         </div>
       </section>
     </main>
+    <div id="toast" role="status"></div>
     <footer>
       <div class="wrap small">
         Open Model Lab, TSA Webmaster 2027. Nothing you type or train leaves this device.
